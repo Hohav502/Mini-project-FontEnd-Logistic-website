@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J Logistic</title>
+    <link rel="stylesheet" href="./src/output.css">
+    <link rel="shortcut icon" href="./pic/J-logo.png" type="image/x-icon">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+</head>
+
+<body>
+  <header>
+    <nav class="fixed top-0 left-0 w-full z-50 bg-white border-gray-200 py-2.5 dark:bg-gray-900">
+        <div class="flex flex-wrap items-center justify-between max-w-screen-xl px-4 mx-auto">
+
+            <a href="./index.html" class="flex items-center">
+                <span class="self-center t text-xl font-semibold whitespace-nowrap dark:text-white">
+                    J Logistic
+                </span>
+            </a>
+
+            <div class="flex items-center lg:order-2">
+                <div class="hidden mt-2 mr-4 sm:inline-block">
+                    <span></span>
+                </div>
+
+                <a href="https://themesberg.com/product/tailwind-css/landing-page"
+                    class="text-white bg-red-600 hover:bg-red-800 focus:ring-4 focus:ring-purple-300 font-medium rounded-lg text-sm px-4 lg:px-5 py-2 lg:py-2.5 sm:mr-2 lg:mr-0 dark:bg-red-600 dark:hover:bg-red-700 focus:outline-none dark:focus:ring-red-800">
+                    Login
+                </a>
+
+                <button data-collapse-toggle="mobile-menu-2" type="button"
+                    class="inline-flex items-center p-2 ml-1 text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+                    aria-controls="mobile-menu-2" aria-expanded="true">
+                    <span class="sr-only">Open main menu</span>
+
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+
+                    <svg class="hidden w-6 h-6" fill="currentColor" viewBox="0 0 20 20"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd"
+                            d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                            clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="items-center justify-between w-full lg:flex lg:w-auto lg:order-1" id="mobile-menu-2">
+                <ul class="flex flex-col mt-4 font-medium lg:flex-row lg:space-x-8 lg:mt-0">
+
+                    <li>
+                        <a href="./index.html"
+                            class="block py-2 pl-3 pr-4 text-white bg-purple-700 rounded lg:bg-transparent lg:text-purple-700 lg:p-0 dark:text-white"
+                            aria-current="page">
+                            Home
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./pages/services.html"
+                            class="block py-2 pl-3 pr-4 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-purple-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">
+                            Service
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./pages/about-us.html"
+                            class="block py-2 pl-3 pr-4 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-purple-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">
+                            About
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./pages/contact.html"
+                            class="block py-2 pl-3 pr-4 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-purple-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">
+                            Contact
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="./pages/blog.html"
+                            class="block py-2 pl-3 pr-4 text-gray-700 border-b border-gray-100 hover:bg-gray-50 lg:hover:bg-transparent lg:border-0 lg:hover:text-purple-700 lg:p-0 dark:text-gray-400 lg:dark:hover:text-white dark:hover:bg-gray-700 dark:hover:text-white lg:dark:hover:bg-transparent dark:border-gray-700">
+                            Blogs
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+</header>
+    <main>
+        <section class="relative w-full h-190 min-h-100 overflow-hidden">
+
+            <div class="absolute inset-0">
+                <img src="https://images.unsplash.com/photo-1605745341112-85968b19335b?w=1800&auto=format&fit=crop"
+                    alt="Container ship at port" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-black/55"></div>
+            </div>
+
+            <!-- Content -->
+            <div class="relative z-10 flex  h-full px-80  max-w-7xl mt-25">
+                <div class="max-w-2xl"  data-aos="fade-up" data-aos-anchor-placement="bottom-bottom"  data-aos-duration="500">
+                    <h1 class="text-7xl font-extrabold text-white leading-tight mb-3">
+                        <span class="text-red-600">Fast</span> and Secure <br /> Transportation
+                    </h1>
+                    <p class="text-white/80  mb-10 text-xl">
+                        Acrozz Logistics is a premier global provider of transportation and supply chain solutions,
+                        spanning continents to ensure your cargo arrives with precision.
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="bg-red-600 hover:bg-red-700 text-white font-semibold px-6 py-3 transition-colors duration-200">
+                            More About Us
+                        </a>
+                        <a href="#"
+                            class="bg-white hover:bg-gray-100 text-gray-900 font-semibold px-6 py-3 border border-white transition-colors duration-200">
+                            Our Services
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat bubble (bottom right) -->
+            <div class="absolute bottom-6 right-6 z-10">
+                <button
+                    class="w-12 h-12 rounded-full bg-blue-600 hover:bg-blue-700 flex items-center justify-center shadow-lg transition-colors duration-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                </button>
+            </div>
+
+        </section>
+        <section class="py-20 bg-white">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="text-center mb-14">
+                    <h2 class="text-4xl font-bold"  data-aos="fade-down"
+     data-aos-easing="linear"
+     data-aos-duration="1500">
+                        <span class="text-red-600">Services</span> we offer
+                    </h2>
+                    <div class="w-10 h-0.5 bg-gray-900 mx-auto mt-3"></div>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8" >
+                    <div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 flex flex-col gap-5" data-aos="zoom-in-right">
+                        <div class="w-16 h-16 rounded-full bg-gray-900 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-red-600" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 9.75L12 4l9 5.75V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.75z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 21V12h6v9" />
+                            </svg>
+                        </div>
+                        <!-- Title -->
+                        <h3 class="text-lg font-bold text-gray-900">Warehousing Services</h3>
+                        <!-- Description -->
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Our warehouses provide secure, climate-controlled storage for your products with advanced
+                            inventory management.
+                        </p>
+                        <!-- Link -->
+                        <a href="#"
+                            class="text-red-500 font-medium text-sm flex items-center gap-2 hover:gap-3 transition-all duration-200">
+                            Read More <span>→</span>
+                        </a>
+                    </div>
+
+                    <!-- Card 2: Flight Freight -->
+                    <div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 flex flex-col gap-5" data-aos="zoom-out">
+                        <div class="w-16 h-16 rounded-full bg-gray-900 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-red-500" fill="currentColor"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0010.5 2 1.5 1.5 0 009 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L12 19v-5.5l9 2.5z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Flight Freight</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Expedited air shipping solutions with tracking capabilities for time-sensitive international
+                            deliveries.
+                        </p>
+                        <a href="#"
+                            class="text-red-500 font-medium text-sm flex items-center gap-2 hover:gap-3 transition-all duration-200">
+                            Read More <span>→</span>
+                        </a>
+                    </div>
+
+                    <!-- Card 3: Ocean Freight -->
+                    <div class="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 flex flex-col gap-5" data-aos="zoom-in-left">
+                        <div class="w-16 h-16 rounded-full bg-gray-900 flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 text-red-600" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 3v4m0 0L9 9m3-2l3 2M5 17l1.5-6h11L19 17M3 20c1.5-1 3-1.5 4.5-1S10.5 20 12 20s3-.5 4.5-1 3 0 4.5 1" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Ocean Freight</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">
+                            Full-scale ocean freight solutions with cost-effective container shipping options for
+                            high-volume international shipments.
+                        </p>
+                        <a href="#"
+                            class="text-red-600 font-medium text-sm flex items-center gap-2 hover:gap-3 transition-all duration-200">
+                            Read More <span>→</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-[#0d1b2a] py-20 px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-white" data-aos="flip-left" data-aos-duration="1000">
+                        <span class="text-red-600">Core</span> Features
+                    </h2>
+                    <div class="w-10 h-0.5 bg-white mx-auto mt-3"></div>
+                </div>
+
+                <!-- Features Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-14">
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-red-600 shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" >
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 7V4M8 7V5M16 7V5" />
+                            </svg>
+                            <h3 class="text-white font-bold text-lg" >Fastest Transit Times</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            We optimize your goods with competitive transit times through strategic partnerships and
+                            optimized routing.
+                        </p>
+                        <a href="#"
+                            class="text-red-600 text-xs font-bold tracking-widest uppercase hover:text-red-800 transition-colors">Read
+                            More</a>
+                    </div>
+
+                    <!-- Feature 2: Security & Protection -->
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-red-600 shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M12 2l7 4v5c0 5-3.5 9-7 10C8.5 20 5 16 5 11V6l7-4z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01" />
+                            </svg>
+                            <h3 class="text-white font-bold text-lg">Security & Protection</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Your commodities are protected with advanced security protocols and GPS tracking throughout
+                            the journey.
+                        </p>
+                        <a href="#"
+                            class="text-red-600 text-xs font-bold tracking-widest uppercase hover:text-red-800 transition-colors">Read
+                            More</a>
+                    </div>
+
+                    <!-- Feature 3: Zero Risk -->
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-red-600 shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M18.364 5.636L5.636 18.364M12 2a10 10 0 100 20A10 10 0 0012 2z" />
+                            </svg>
+                            <h3 class="text-white font-bold text-lg">Zero Risk</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            We cover the responsibility for the safety of your products and transparency in our
+                            operations.
+                        </p>
+                        <a href="#"
+                            class="text-red-600 text-xs font-bold tracking-widest uppercase hover:text-red-800 transition-colors">Read
+                            More</a>
+                    </div>
+
+                    <!-- Feature 4: Sustainable Travel -->
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-red-600 shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M4 4v5h5M20 20v-5h-5M4 9a9 9 0 0115.8-3.6M20 15a9 9 0 01-15.8 3.6" />
+                            </svg>
+                            <h3 class="text-white font-bold text-lg">Sustainable Travel</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Our logistics solutions are designed to minimize environmental impact while providing
+                            efficient shipping solutions.
+                        </p>
+                        <a href="#"
+                            class="text-red-600 text-xs font-bold tracking-widest uppercase hover:text-red-800 transition-colors">Read
+                            More</a>
+                    </div>
+
+                    <!-- Feature 5: Guaranteed Delivery -->
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-red-600 shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M3 11V7a1 1 0 011-1h9l4 4v4H3z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 11h4v6h-4" />
+                            </svg>
+                            <h3 class="text-white font-bold text-lg">Guaranteed Delivery</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            We promise your delivery will arrive on time, every time, with real-time tracking and
+                            immediate notifications.
+                        </p>
+                        <a href="#"
+                            class="text-red-600 text-xs font-bold tracking-widest uppercase hover:text-red-800 transition-colors">Read
+                            More</a>
+                    </div>
+
+                    <!-- Feature 6: No Hidden Costs -->
+                    <div class="flex flex-col gap-4">
+                        <div class="flex items-center gap-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-red-600 shrink-0" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v4m0 0v2m0-2h2m-2 0H10" />
+                            </svg>
+                            <h3 class="text-white font-bold text-lg">No Hidden Costs</h3>
+                        </div>
+                        <p class="text-slate-400 text-sm leading-relaxed">
+                            Our pricing is clear, simple, and competitive with no hidden fees or surprises when it's
+                            time to pay.
+                        </p>
+                        <a href="#"
+                            class="text-red-600 text-xs font-bold tracking-widest uppercase hover:text-red-800 transition-colors">Read
+                            More</a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="relative py-16 mt-0 lg:mt-96 text-black bg-cover bg-center"
+            style="background-image: url(./pic/bg.png);">
+            <div class="container mx-auto px-10">
+                <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                    <div class="hidden lg:block lg:w-1/4 shrink-0">
+                        <img data-aos="zoom-in-up" src="./pic/image.png" alt="Delivery Person"
+                            class="w-full h-auto max-w-107.5 mx-auto absolute bottom-0" />
+                    </div>
+                    <div class="w-full lg:w-3/4 text-center md:text-left text-white">
+                        <h2 data-aos="fade-up" class="text-3xl md:text-4xl font-bold mb-4 md:mb-6">
+                            Subscribe for <span>exclusive</span> offers and news
+                        </h2>
+
+                        <div data-aos="fade-up"
+                            class="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto md:mx-0 text-black">
+                            <input type="email" placeholder="Your email address"
+                                class="grow px-5 py-3 rounded-lg border border-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" />
+                            <button
+                                class="group relative inline-flex h-12 items-center justify-center overflow-hidden rounded-md bg-black hover:bg-gray-800 px-6 font-medium text-neutral-200 duration-500">
+                                <div
+                                    class="relative inline-flex translate-x-0 items-center transition group-hover:translate-x-6">
+                                    <div
+                                        class="absolute -translate-x-4 opacity-0 transition group-hover:-translate-x-6 group-hover:opacity-100">
+                                        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" class="h-5 w-5">
+                                            <path
+                                                d="M6.97942 1.25171L6.9585 1.30199L5.58662 4.60039C5.54342 4.70426 5.44573 4.77523 5.3336 4.78422L1.7727 5.0697L1.71841 5.07405L1.38687 5.10063L1.08608 5.12475C0.820085 5.14607 0.712228 5.47802 0.914889 5.65162L1.14406 5.84793L1.39666 6.06431L1.43802 6.09974L4.15105 8.42374C4.23648 8.49692 4.2738 8.61176 4.24769 8.72118L3.41882 12.196L3.40618 12.249L3.32901 12.5725L3.25899 12.866C3.19708 13.1256 3.47945 13.3308 3.70718 13.1917L3.9647 13.0344L4.24854 12.861L4.29502 12.8326L7.34365 10.9705C7.43965 10.9119 7.5604 10.9119 7.6564 10.9705L10.705 12.8326L10.7515 12.861L11.0354 13.0344L11.2929 13.1917C11.5206 13.3308 11.803 13.1256 11.7411 12.866L11.671 12.5725L11.5939 12.249L11.5812 12.196L10.7524 8.72118C10.7263 8.61176 10.7636 8.49692 10.849 8.42374L13.562 6.09974L13.6034 6.06431L13.856 5.84793L14.0852 5.65162C14.2878 5.47802 14.18 5.14607 13.914 5.12475L13.6132 5.10063L13.2816 5.07405L13.2274 5.0697L9.66645 4.78422C9.55432 4.77523 9.45663 4.70426 9.41343 4.60039L8.04155 1.30199L8.02064 1.25171L7.89291 0.944609L7.77702 0.665992C7.67454 0.419604 7.32551 0.419604 7.22303 0.665992L7.10715 0.944609L6.97942 1.25171ZM7.50003 2.60397L6.50994 4.98442C6.32273 5.43453 5.89944 5.74207 5.41351 5.78103L2.84361 5.98705L4.8016 7.66428C5.17183 7.98142 5.33351 8.47903 5.2204 8.95321L4.62221 11.461L6.8224 10.1171C7.23842 9.86302 7.76164 9.86302 8.17766 10.1171L10.3778 11.461L9.77965 8.95321C9.66654 8.47903 9.82822 7.98142 10.1984 7.66428L12.1564 5.98705L9.58654 5.78103C9.10061 5.74207 8.67732 5.43453 8.49011 4.98442L7.50003 2.60397Z"
+                                                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <span class="pr-6">Subscribe</span>
+                                    <div
+                                        class="absolute right-0 translate-x-0 opacity-100 transition group-hover:translate-x-4 group-hover:opacity-0">
+                                        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg" class="h-5 w-5">
+                                            <path
+                                                d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z"
+                                                fill="currentColor" fill-rule="evenodd" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
+
+                        <p data-aos="fade-up" class="text-sm text-gray-600 mt-3 text-white">
+                            We'll never share your email. Unsubscribe anytime.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="bg-gray-900 text-white pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <!-- Company Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <svg class="h-8 w-8 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                        <span class="ml-2 text-xl font-bold text-red-600">J Logistic</span>
+                    </div>
+                    <p class="text-gray-400">Building innovative solutions for the modern world.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <span class="sr-only">Facebook</span>
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path fill-rule="evenodd"
+                                    d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <span class="sr-only">Twitter</span>
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <span class="sr-only">Instagram</span>
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path fill-rule="evenodd"
+                                    d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <span class="sr-only">LinkedIn</span>
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path fill-rule="evenodd"
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="./index.html" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="./pages/about-us.html" class="text-gray-400 hover:text-white transition">About
+                                Us</a></li>
+                        <li><a href="./pages/services.html"
+                                class="text-gray-400 hover:text-white transition">Services</a></li>
+                        <li><a href="./pages/contact.html" class="text-gray-400 hover:text-white transition">Contact</a>
+                        </li>
+                         <li><a href="./pages/blog.html" class="text-gray-400 hover:text-white transition">Blogs</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold">Services</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Air Freight</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Train Freight</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Sea Freight</a></li>
+                </div>
+                <!-- Contact -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-semibold">Contact Us</h3>
+                    <address class="not-italic text-gray-400">
+                        <p>123 Business Ave</p>
+                        <p>San Francisco, CA 94107</p>
+                        <p class="mt-2">Email: <a href="mailto:info@company.com"
+                                class="hover:text-white transition">info@company.com</a></p>
+                        <p>Phone: <a href="tel:+11234567890" class="hover:text-white transition">+1 (123) 456-7890</a>
+                        </p>
+                    </address>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2025 Company. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Terms of Service</a>
+                    <a href="#" class="text-gray-500 hover:text-white text-sm transition">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
+<script src="https://unpkg.com/flowbite@1.4.1/dist/flowbite.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
